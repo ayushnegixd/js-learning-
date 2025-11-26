@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JSON</title>
+</head>
+<body>
+    <script>
+        let product = {
+        Name: 'T-Shirt',
+        price: 789,
+        rating: {
+            stars: 4.5,
+            noofreviews: 453,
+        },
+    };
+    // console.log(product);
+    // let str = JSON.stringfly(product);
+    // console.log(str);
+
+    // let newProduct = JSON.parse(str);
+    // console.log(newProduct)
+
+    // localStorage.setItem('name','kg coding');
+    // localStorage.setItem('price', '8487');
+
+    localStorage.setItem('product', JSON.stringify(product));
+    console.log(localStorage.getItem('product'));
+
+    let product2 = JSON.parse(localStorage.getItem('product'));
+    console.log(product2)
+
+    localStorage.clear();
+
+
+        </script>
+</body>
+</html>

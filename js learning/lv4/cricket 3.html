@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>cricket game</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bat ball stump game</h1>
+    <button onclick="
+      let computerchoice = generatecomputerchoice();
+      let resultmsg = getresult ('bat', computerchoice);
+      
+    //  let resultmsg = '';
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'user won.'
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'match tied.'
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'computer won.'
+    //  }
+
+     showresult('bat', computerchoice, resultmsg);
+    ">Bat</button>
+
+
+    <button
+    onclick="
+    computerchoice = generatecomputerchoice();
+    resultmsg = getresult ('ball', computerchoice);
+    showresult('ball', computerchoice, resultmsg);
+     
+    //  resultmsg = getresult('bat');
+    // //   resultmsg ;
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'match tied.';
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'computer won.';
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'user won.';
+    //  }
+
+    //  alert(`you have chosen ball. computer choice is ${computerchoice}. ${resultmsg}`);
+    // ">Ball</button>
+
+
+    <button 
+    onclick="
+    computerchoice = generatecomputerchoice();
+    resultmsg = getresult ('stump', computerchoice);
+     
+    //  resultmsg = '';
+    // //   resultmsg ;
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'computer won.';
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'user won.';
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'match tied.';
+    //  }
+
+     showresult('stump', computerchoice, resultmsg);
+    "
+    >Stump</button>
+
+    <button onclick="localStorage.clear()
+    resetscore(scoreStr);
+    ">reset</button>
+
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+
+    <script>
+        let scoreStr = localStorage.getItem('score');
+        let score;
+        resetscore(scoreStr);
+
+        function resetscore(scoreStr) {
+
+            score = JSON.parse(scoreStr) || {
+            win: 0,
+            loss: 0,
+            tie: 0,
+        };
+        // if (scoreStr !== undefined){
+        //     score = JSON.parse(scoreStr);
+        // } else {
+        //     score = {
+        //     win: 0,
+        //     loss: 0,
+        //     tie: 0,
+        //     };s
+
+        score.displayScore = function() {
+                return `score: won:${score.win}, loss:${score.loss}, tie${score.tie}`;
+            };
+
+            showresult();
+        }
+
+
+        function generatecomputerchoice () {
+              let randomnumber = Math.random() * 3;
+     if (randomnumber > 0 && randomnumber <=1) {
+         return 'bat';
+        //  console.log('computer choice is bat');
+     } else if (randomnumber > 1 && randomnumber <= 2)
+     {
+         return 'ball';
+         console.log('computer choice is ball');
+     } else {
+         return 'stump';
+         console.log('computer choice is stump');
+     }
+     return computerchoice;
+    //  const computerchoicemsg = `computer choice is ${computerchoice}`;
+        }
+
+
+        function getresult(userMove, computerMove) {
+            if(userMove === 'bat') {
+                if(computerMove === 'ball') {
+                    score.win++;
+                  return 'user won';                
+                }
+            else if (computerMove === 'bat'){
+                score.tie++;
+                return 'its a tie';
+            }
+            else if (computerMove === 'stump') {
+                score.loss++;
+                return 'computer has won.';
+            }
+
+            }else if (userMove === 'ball') {
+                 if(computerMove === 'ball') {
+                    score.tie++;
+                return 'match tied.';
+             }
+               else if (computerMove === 'bat') {
+                score.loss++;
+               return 'computer won.';
+             }
+              else if (computerMove === 'stump') {
+                score.win++;
+              return 'user won.';
+             }
+             }
+
+             else if (userMove === 'stump') {
+                if(computerMove === 'ball') {
+                    score.loss++;
+                   return 'computer won.';
+                 }
+                else if (computerMove === 'bat') {
+                    score.win++;
+                   return 'user won.';
+                 }
+                       else if (computerMove === 'stump') {
+                        score.tie++;
+                     return 'match tied.';
+                     }
+                 }
+            }
+            
+
+    //         if(computerMove === 'UserMove') {
+    //     return 'match tied.';
+    //  }
+    //  else if (computerMove === 'bat' && userMove === 'ball') {
+    //     return 'computer won.';
+    //     }
+
+    function showresult (userMove, computerMove, resultmsg) { console.log(score);
+       localStorage.setItem('score', JSON.stringify(score));
+       document.querySelector('#user-move').innerText = userMove ? `You have chosen ${userMove}` : '';
+
+       document.querySelector('#computer-move').innerText = computerMove ? `computer choice is ${computerMove}`: ``;
+
+       document.querySelector('#result').innerText = resultmsg || '';
+
+       document.querySelector('#score').innerText =  score.
+       displayScore();
+
+        alert(`you have chosen ${userMove}. computer choice is ${computerchoice}. 
+        
+        ${resultmsg}
+        
+        ${score.displayScore()}`);
+    }
+    </script>
+</body>
+</html>

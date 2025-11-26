@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>cricket game</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bat ball stump game</h1>
+    <button onclick="
+      let computerchoice = generatecomputerchoice();
+      let resultmsg = getresult ('bat', computerchoice);
+      
+    //  let resultmsg = '';
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'user won.'
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'match tied.'
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'computer won.'
+    //  }
+
+     showresult('bat', computerchoice, resultmsg);
+    ">Bat</button>
+
+
+    <button
+    onclick="
+    computerchoice = generatecomputerchoice();
+    resultmsg = getresult ('ball', computerchoice);
+    showresult('ball', computerchoice, resultmsg);
+     
+    //  resultmsg = getresult('bat');
+    // //   resultmsg ;
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'match tied.';
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'computer won.';
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'user won.';
+    //  }
+
+     alert(`you have chosen ball. computer choice is ${computerchoice}. ${resultmsg}`);
+    ">Ball</button>
+
+
+    <button 
+    onclick="
+    computerchoice = generatecomputerchoice();
+    resultmsg = getresult ('stump', computerchoice);
+     
+    //  resultmsg = '';
+    // //   resultmsg ;
+    //  if(computerchoice === 'ball') {
+    //     resultmsg = 'computer won.';
+    //  }
+    //  else if (computerchoice === 'bat') {
+    //     resultmsg = 'user won.';
+    //  }
+    //  else if (computerchoice === 'stump') {
+    //    resultmsg = 'match tied.';
+    //  }
+
+     showresult('stump', computerchoice, resultmsg);
+    "
+    >Stump</button>
+
+    <script>
+        function generatecomputerchoice () {
+              let randomnumber = Math.random() * 3;
+     if (randomnumber > 0 && randomnumber <=1) {
+         return 'bat';
+        //  console.log('computer choice is bat');
+     } else if (randomnumber > 1 && randomnumber <= 2)
+     {
+         return 'ball';
+         console.log('computer choice is ball');
+     } else {
+         return 'stump';
+         console.log('computer choice is stump');
+     }
+     return computerchoice;
+    //  const computerchoicemsg = `computer choice is ${computerchoice}`;
+        }
+
+
+        function getresult(userMove, computerMove) {
+            if(userMove === 'bat') {
+                if(computerMove === 'ball') {
+                  return 'user won';                
+                }
+            else if (computerMove === 'bat'){
+                return 'its a tie';
+            }
+            else if (computerMove === 'stump') {
+                return 'computer has won.';
+            }
+
+            }else if (userMove === 'ball') {
+                 if(computerMove === 'ball') {
+                return 'match tied.';
+             }
+               else if (computerMove === 'bat') {
+               return 'computer won.';
+             }
+              else if (computerMove === 'stump') {
+              return 'user won.';
+             }
+             }
+
+             else (userMove === 'stump')
+                if(computerMove === 'ball') {
+                   return 'computer won.';
+                 }
+                else if (computerMove === 'bat') {
+                   return 'user won.';
+                 }
+                   else if (computerMove === 'stump') {
+                 return 'match tied.';
+                 }
+             }
+            
+
+    //         if(computerMove === 'UserMove') {
+    //     return 'match tied.';
+    //  }
+    //  else if (computerMove === 'bat' && userMove === 'ball') {
+    //     return 'computer won.';
+    //     }
+
+    function showresult (userMove, computerMove) {
+        alert(`you have chosen ${userMove}. computer choice is ${computerchoice}. ${resultmsg}`);
+    }
+    </script>
+</body>
+</html>
